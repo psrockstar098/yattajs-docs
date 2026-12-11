@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import { CodeBlock } from "@/components/docs/code-block";
-import { H1, H2, H3, P, Note, Callout, Props, UL, LI, DocFooter, Code, Breadcrumb,
+import { H1, H2, H3, P, Note, Callout, Props, Table, TR, TD, DocFooter, Code, Breadcrumb,
 } from "@/components/docs/prose";
 
 export const metadata: Metadata = {
   title: "Database — YATTA Docs",
   description:
-    "A typed SQLite ORM for Bun: a column builder, relations, transactions, migrations, and an English-like query DSL.",
+    "A typed ORM for Bun over five embedded databases — SQLite, PGlite, Turso, DuckDB, SurrealDB: column builder, relations, transactions, migrations, search.",
 };
 
 export default function DbDocsPage() {
@@ -19,7 +19,7 @@ export default function DbDocsPage() {
           { label: "Database" },
         ]}
       />
-      <H1 eyebrow={'Engines'} sub="An embedded SQLite layer with types inferred from your schema. WAL mode is enabled automatically, so several processes can share one file safely.">
+      <H1 eyebrow={'Engines'} sub="One ORM, five embedded databases. SQLite by default; switch driver in config, keep the same schema and calls.">
         Database
       </H1>
 
@@ -372,6 +372,68 @@ await db.restore("Database/backups/app.db");`}
         schema change leaves the live database at the older shape until something
         recreates the difference.
       </Callout>
+
+
+      <H2>Drivers</H2>
+
+      <P>
+        Every driver is embedded: install Yatta, pick a driver in config.
+        No database server, no account. The same schema and the same calls
+        (<Code>insert</Code>, <Code>insertMany</Code>, <Code>findById</Code>,{" "}
+        <Code>findMany</Code>, <Code>updateById</Code>, <Code>deleteById</Code>,{" "}
+        <Code>count</Code>, <Code>search</Code>, <Code>transaction</Code>,
+        relations, migrations) work on all five. SQLite is synchronous;
+        the other four are async — <Code>await createDatabase(...)</Code>.
+      </P>
+
+      <Table head={["Driver", "Config", "Mode", "Notes"]}>
+        <TR><TD>SQLite (default)</TD><TD mono>{"{ path }"}</TD><TD>sync</TD><TD>bun:sqlite, WAL, FTS5 search, multi-process safe</TD></TR>
+        <TR><TD>PGlite</TD><TD mono>{'{ driver: "pglite", dataDir }'}</TD><TD>async</TD><TD>Embedded Postgres (WASM); omit dataDir for in-memory; slow first open</TD></TR>
+        <TR><TD>Turso (libSQL)</TD><TD mono>{'{ driver: "turso", path }'}</TD><TD>async</TD><TD>Embedded file by default; remote URL optional</TD></TR>
+        <TR><TD>DuckDB</TD><TD mono>{'{ driver: "duckdb", path }'}</TD><TD>async</TD><TD>Analytics engine; defaults to :memory:</TD></TR>
+        <TR><TD>SurrealDB</TD><TD mono>{'{ driver: "surrealdb", url }'}</TD><TD>async</TD><TD>mem:// default (not persistent) or rocksdb://path</TD></TR>
+      </Table>
+
+      <CodeBlock
+        title="Switching driver is a config change"
+        code={`const db = await createDatabase({ driver: "pglite", dataDir: "./pgdata", schema });`}
+      />
+
+      <P>
+        Moving data between drivers: <Code>migrateDatabase</Code> copies a
+        database across drivers.
+      </P>
+
+      <H3>Driver benchmark (2026-12-11)</H3>
+
+      <P>
+        Identical workload through the public ORM, searchable users table,
+        file-backed (SurrealDB mem://), on a shared VM under heavy parallel
+        load — absolute numbers are depressed; compare ordering and bulk
+        gains. Ops/sec, higher is better.
+      </P>
+
+      <Table head={["Op", "SQLite", "Turso", "PGlite", "DuckDB", "SurrealDB"]}>
+        <TR><TD>Open + schema sync</TD><TD>136 ms</TD><TD>754 ms</TD><TD>17,109 ms</TD><TD>6,080 ms</TD><TD>1,474 ms</TD></TR>
+        <TR><TD>Insert ×1,000</TD><TD>937</TD><TD>36</TD><TD>216</TD><TD>13</TD><TD>65</TD></TR>
+        <TR><TD>findById ×2,000</TD><TD>17,081</TD><TD>9,482</TD><TD>357</TD><TD>42</TD><TD>135</TD></TR>
+        <TR><TD>findMany where ×500</TD><TD>10,978</TD><TD>2,611</TD><TD>275</TD><TD>42</TD><TD>116</TD></TR>
+        <TR><TD>updateById ×1,000</TD><TD>444</TD><TD>28</TD><TD>329</TD><TD>16</TD><TD>85</TD></TR>
+        <TR><TD>insertMany 5,000</TD><TD>27,688</TD><TD>11,143</TD><TD>8,108</TD><TD>1,586</TD><TD>1,184</TD></TR>
+        <TR><TD>Tx insert 1,000</TD><TD>9,492</TD><TD>1,304</TD><TD>450</TD><TD>55</TD><TD>83</TD></TR>
+        <TR><TD>Search ×200</TD><TD>93</TD><TD>31</TD><TD>8</TD><TD>4</TD><TD>2</TD></TR>
+        <TR><TD>deleteById ×1,000</TD><TD>193</TD><TD>25</TD><TD>63</TD><TD>18</TD><TD>28</TD></TR>
+      </Table>
+
+      <P>
+        insertMany batches on every driver: bulk throughput vs the previous
+        per-row loop, same workload — SQLite 7,320 → 27,688 · Turso
+        2,043 → 11,143 · PGlite 1,141 → 8,108 · DuckDB 136 → 1,586 ·
+        SurrealDB 428 → 1,184 rows/sec. SQLite is fastest at nearly
+        everything and the zero-cost default; Turso is closest; PGlite
+        gives real Postgres semantics embedded; DuckDB suits analytics;
+        SurrealDB gives a document/graph model.
+      </P>
 
       <H2>Multi-process safety</H2>
 
