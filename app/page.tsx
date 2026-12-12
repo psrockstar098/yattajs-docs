@@ -330,29 +330,95 @@ export default function Home() {
         </section>
 
         {/* FOOTER */}
-        <footer className="relative flex flex-col items-center gap-4 border-t border-[#f3eed7]/10 px-6 py-10">
-          <a
-            href="https://fazier.com"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <img
-              src="https://fazier.com/api/v1//public/badges/launch_badges.svg?badge_type=featured&theme=light"
-              width={180}
-              alt="Featured on Fazier"
-            />
-          </a>
-          <a
-            href="https://ko-fi.com/yattajs"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="font-mono text-[10px] uppercase tracking-[0.3em] text-[#f3eed7]/30 underline-offset-4 hover:underline"
-          >
-            Support Yatta JS on Ko-fi
-          </a>
-          <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-[#f3eed7]/30">
-            Yatta JS — MIT Licensed
-          </p>
+        <footer className="relative border-t border-[#f3eed7]/10 px-6 py-12">
+          <div className="mx-auto grid max-w-5xl gap-10 sm:grid-cols-4">
+            <div>
+              <p className="font-bebas text-2xl leading-none tracking-wide">
+                YATTA
+              </p>
+              <p className="mt-3 max-w-[16rem] text-[13px] leading-relaxed text-[#f3eed7]/55">
+                Your backend, inside your app. Database, auth, jobs, cache,
+                storage, mail and realtime for Bun.
+              </p>
+              <p className="mt-3 font-mono text-[11px] uppercase tracking-[0.2em] text-[#f3eed7]/45">
+                v1.0.6 · MIT · Bun
+              </p>
+            </div>
+            {[
+              {
+                title: "Docs",
+                links: [
+                  ["Quickstart", "/docs/quickstart"],
+                  ["Database", "/docs/db"],
+                  ["Auth", "/docs/auth"],
+                  ["Realtime", "/docs/realtime"],
+                  ["CLI", "/docs/cli"],
+                ],
+              },
+              {
+                title: "Product",
+                links: [
+                  ["Benchmarks", "/benchmarks"],
+                  ["Compare", "/compare"],
+                  ["Examples", "/docs/examples"],
+                  ["API reference", "/docs/api-reference"],
+                ],
+              },
+              {
+                title: "Community",
+                links: [
+                  ["GitHub", "https://github.com/psrockstar098/yatta.js"],
+                  ["npm", "https://www.npmjs.com/package/yatta.js"],
+                  ["Ko-fi", "https://ko-fi.com/yattajs"],
+                  [
+                    "Issues",
+                    "https://github.com/psrockstar098/yatta.js/issues",
+                  ],
+                ],
+              },
+            ].map((col) => (
+              <nav key={col.title} aria-label={col.title}>
+                <h2 className="font-mono text-[11px] uppercase tracking-[0.25em] text-[#f3eed7]/45">
+                  {col.title}
+                </h2>
+                <ul className="mt-4 space-y-2.5">
+                  {col.links.map(([label, href]) => (
+                    <li key={label}>
+                      <a
+                        href={href}
+                        {...(href.startsWith("http")
+                          ? { target: "_blank", rel: "noopener noreferrer" }
+                          : {})}
+                        className="text-[13.5px] text-[#f3eed7]/60 transition-colors hover:text-[#f3eed7]"
+                      >
+                        {label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            ))}
+          </div>
+          <div className="mx-auto mt-10 flex max-w-5xl flex-wrap items-center gap-x-6 gap-y-3 border-t border-[#f3eed7]/10 pt-6">
+            <a
+              href="https://fazier.com"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="https://fazier.com/api/v1//public/badges/launch_badges.svg?badge_type=featured&theme=light"
+                width={180}
+                height={54}
+                loading="lazy"
+                alt="Featured on Fazier"
+              />
+            </a>
+            <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-[#f3eed7]/45">
+              Yatta JS — MIT Licensed · Honest limit: Bun only, no
+              PostgreSQL server adapter yet
+            </p>
+          </div>
         </footer>
       </div>
     </main>

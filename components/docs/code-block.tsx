@@ -108,8 +108,15 @@ export function CodeBlock({
   return (
     <figure className="my-6 overflow-hidden rounded-lg border border-[#f3eed7]/10 bg-[#0c0c0b]">
       <figcaption className="flex items-center justify-between border-b border-[#f3eed7]/10 px-4 py-2">
-        <span className="font-mono text-[11px] text-[#f3eed7]/40">
-          {title ?? lang}
+        <span className="flex items-center gap-3">
+          <span aria-hidden className="flex gap-1.5">
+            <span className="h-2.5 w-2.5 rounded-full bg-[#f3eed7]/15" />
+            <span className="h-2.5 w-2.5 rounded-full bg-[#f3eed7]/15" />
+            <span className="h-2.5 w-2.5 rounded-full bg-[#f3eed7]/15" />
+          </span>
+          <span className="font-mono text-[11px] text-[#f3eed7]/55">
+            {title ?? lang}
+          </span>
         </span>
 
         <span className="flex items-center gap-3">
@@ -120,7 +127,7 @@ export function CodeBlock({
             type="button"
             onClick={copy}
             aria-label="Copy code"
-            className="font-mono text-[11px] text-[#f3eed7]/35 transition-colors hover:text-[#f3eed7]/75"
+            className="min-h-8 rounded-md border border-[#f3eed7]/10 px-2.5 font-mono text-[11px] text-[#f3eed7]/60 transition-colors hover:border-[#f3eed7]/25 hover:text-[#f3eed7]"
           >
             {copied ? "Copied" : "Copy"}
           </button>

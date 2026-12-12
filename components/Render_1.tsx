@@ -1,15 +1,18 @@
 import Link from "next/link";
+import InstallCommand from "@/components/install-command";
 import React from "react";
 
 const Render_1 = () => {
   return (
-    <div className="relative min-h-dvh w-dvw overflow-hidden bg-black text-white">
+    <div className="relative min-h-dvh w-full overflow-hidden bg-black text-white">
       <video
         className="absolute inset-0 h-full w-full object-cover scale-105"
         autoPlay
         muted
         playsInline
         loop
+        preload="metadata"
+        aria-hidden="true"
         src="/run.mp4"
       />
 
@@ -66,31 +69,49 @@ const Render_1 = () => {
           </p>
         </div>
 
+        {/* Proof line */}
+        <p className="mt-8 font-mono text-[11px] uppercase tracking-[0.25em] text-[#f3eed7]/55">
+          v1.0.6 on npm · 1,934 downloads · MIT · Built for Bun
+        </p>
+
+        {/* Install */}
+        <div className="mt-5 flex justify-center">
+          <InstallCommand />
+        </div>
+
         {/* CTA */}
-        <div className="mt-10 flex flex-col items-center gap-3 sm:flex-row">
+        <div className="mt-6 flex flex-col items-center gap-3 sm:flex-row">
           <Link
             href={"/docs"}
             className="
           rounded-full
           border
-          border-white/15
-          bg-white/5
+          border-[#f3eed7]
+          bg-[#f3eed7]
           px-7
           py-3
           font-mono
           text-sm
-          text-white/80
-          backdrop-blur-xl
+          font-medium
+          text-[#050505]
           transition
-          hover:bg-white/10
+          hover:opacity-85
         "
           >
             Read the Docs
           </Link>
+          <a
+            href="https://github.com/psrockstar098/yatta.js"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="rounded-full border border-white/15 bg-white/5 px-7 py-3 font-mono text-sm text-white/80 backdrop-blur-xl transition hover:bg-white/10"
+          >
+            GitHub
+          </a>
         </div>
 
         <div className="absolute bottom-8 left-0 right-0 overflow-hidden">
-          <div className="flex w-max animate-marquee items-center gap-3 whitespace-nowrap text-xs font-mono uppercase tracking-[0.2em] text-logo-cream-dark/30">
+          <div className="flex w-max animate-marquee items-center gap-3 whitespace-nowrap text-xs font-mono uppercase tracking-[0.2em] text-logo-cream-dark/45">
             {[...Array(2)].map((_, i) => (
               <div key={i} className="flex items-center gap-3">
                 <span>Embedded Database</span>
@@ -116,8 +137,6 @@ const Render_1 = () => {
                 <span>Backups</span>
                 <span>•</span>
                 <span>Queues</span>
-                <span>•</span>
-                <span>Huge List</span>
                 <span>•</span>
               </div>
             ))}
