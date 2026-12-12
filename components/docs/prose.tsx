@@ -17,7 +17,7 @@ export function Breadcrumb({
   return (
     <nav
       aria-label="Breadcrumb"
-      className="mb-4 flex flex-wrap items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.2em] text-[#f3eed7]/35"
+      className="mb-4 flex flex-wrap items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.2em] text-[#f3eed7]/50"
     >
       {items.map((item, i) => (
         <span key={item.label} className="flex items-center gap-1.5">
@@ -26,7 +26,7 @@ export function Breadcrumb({
               {item.label}
             </Link>
           ) : (
-            <span className="text-[#f3eed7]/55">{item.label}</span>
+            <span className="text-[#f3eed7]/72">{item.label}</span>
           )}
           {i < items.length - 1 ? (
             <span aria-hidden className="text-[#f3eed7]/20">
@@ -61,7 +61,7 @@ export function H1({
       </h1>
 
       {sub ? (
-        <p className="mt-4 max-w-2xl text-[17px] leading-[1.7] text-[#f3eed7]/55">
+        <p className="mt-4 max-w-2xl text-[17px] leading-[1.7] text-[#f3eed7]/72">
           {sub}
         </p>
       ) : null}
@@ -122,7 +122,7 @@ export function H3({
 
 export function P({ children }: { children: ReactNode }) {
   return (
-    <p className="my-5 text-[15px] leading-[1.75] text-[#f3eed7]/65">
+    <p className="my-5 text-[15px] leading-[1.75] text-[#f3eed7]/72">
       {children}
     </p>
   );
@@ -130,7 +130,7 @@ export function P({ children }: { children: ReactNode }) {
 
 export function UL({ children }: { children: ReactNode }) {
   return (
-    <ul className="my-5 space-y-2 pl-5 text-[15px] leading-[1.75] text-[#f3eed7]/65 marker:text-[#f3eed7]/30">
+    <ul className="my-5 space-y-2 pl-5 text-[15px] leading-[1.75] text-[#f3eed7]/72 marker:text-[#f3eed7]/30">
       {children}
     </ul>
   );
@@ -143,7 +143,7 @@ export function LI({ children }: { children: ReactNode }) {
 /** Ordered list, used where sequence matters. */
 export function OL({ children }: { children: ReactNode }) {
   return (
-    <ol className="my-5 space-y-2 pl-6 text-[15px] leading-[1.75] text-[#f3eed7]/65 marker:text-[#f3eed7]/35">
+    <ol className="my-5 space-y-2 pl-6 text-[15px] leading-[1.75] text-[#f3eed7]/72 marker:text-[#f3eed7]/50">
       {children}
     </ol>
   );
@@ -161,7 +161,7 @@ export function Code({ children }: { children: ReactNode }) {
 /* ── Callouts ───────────────────────────────────────────────────────────── */
 
 const CALLOUTS = {
-  note: { label: "Note", accent: "text-[#f3eed7]/55" },
+  note: { label: "Note", accent: "text-[#f3eed7]/72" },
   tip: { label: "Tip", accent: "text-[#8ab4a8]" },
   warn: { label: "Warning", accent: "text-[#d9a441]" },
   important: { label: "Important", accent: "text-[#d98a7a]" },
@@ -216,12 +216,12 @@ export function Table({
   return (
     <div className="my-6 overflow-x-auto rounded-lg border border-[#f3eed7]/10">
       <table className="w-full border-collapse text-left text-[14px]">
-        <thead>
+        <thead className="sticky top-0">
           <tr className="border-b border-[#f3eed7]/10 bg-[#f3eed7]/[0.03]">
             {head.map((cell, i) => (
               <th
                 key={i}
-                className="whitespace-nowrap px-4 py-2.5 font-medium text-[#f3eed7]/75"
+                className="whitespace-nowrap px-4 py-2.5 font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-[#f3eed7]/70"
               >
                 {cell}
               </th>
@@ -239,7 +239,11 @@ export function TR({
 }: {
   children: ReactNode;
 }) {
-  return <tr>{children}</tr>;
+  return (
+    <tr className="transition-colors hover:bg-[#f3eed7]/[0.03]">
+      {children}
+    </tr>
+  );
 }
 
 export function TD({
@@ -251,7 +255,7 @@ export function TD({
 }) {
   return (
     <td
-      className={`px-4 py-2.5 align-top text-[#f3eed7]/60 ${
+      className={`px-4 py-2.5 align-top tabular-nums text-[#f3eed7]/68 ${
         mono ? "font-mono text-[13px] text-[#f3eed7]/75" : "leading-[1.6]"
       }`}
     >
@@ -278,7 +282,7 @@ export function Props({
               {item.name}
             </code>
             {item.type ? (
-              <span className="font-mono text-[12px] text-[#f3eed7]/35">
+              <span className="font-mono text-[12px] text-[#f3eed7]/50">
                 {item.type}
               </span>
             ) : null}
@@ -314,7 +318,7 @@ export function DocFooter({
             <span className="font-mono text-[11px] uppercase tracking-[0.15em] text-[#f3eed7]/30">
               ← Previous
             </span>
-            <span className="mt-1 block text-[14px] text-[#f3eed7]/65 transition-colors group-hover:text-[#f3eed7]">
+            <span className="mt-1 block text-[14px] text-[#f3eed7]/72 transition-colors group-hover:text-[#f3eed7]">
               {prev.title}
             </span>
           </Link>
@@ -330,7 +334,7 @@ export function DocFooter({
             <span className="font-mono text-[11px] uppercase tracking-[0.15em] text-[#f3eed7]/30">
               Next →
             </span>
-            <span className="mt-1 block text-[14px] text-[#f3eed7]/65 transition-colors group-hover:text-[#f3eed7]">
+            <span className="mt-1 block text-[14px] text-[#f3eed7]/72 transition-colors group-hover:text-[#f3eed7]">
               {next.title}
             </span>
           </Link>
@@ -342,24 +346,29 @@ export function DocFooter({
   );
 }
 
-/** Lightweight, non-functional feedback affordance. */
+/** Real feedback routes — no fake buttons. */
 export function Feedback() {
   return (
-    <div className="mt-8 flex flex-wrap items-center gap-3 rounded-lg border border-[#f3eed7]/10 px-4 py-3">
-      <span className="text-[13.5px] text-[#f3eed7]/45">
-        Was this page helpful?
+    <div className="mt-8 flex flex-wrap items-center gap-x-4 gap-y-2 rounded-lg border border-[#f3eed7]/10 px-4 py-3">
+      <span className="text-[13.5px] text-[#f3eed7]/55">
+        Something wrong or missing on this page?
       </span>
-      <span className="flex items-center gap-2">
-        {["Yes", "No"].map((label) => (
-          <button
-            key={label}
-            type="button"
-            className="rounded-md border border-[#f3eed7]/10 px-2.5 py-1 text-[12.5px] text-[#f3eed7]/55 transition-colors hover:border-[#f3eed7]/25 hover:text-[#f3eed7]/85"
-          >
-            {label}
-          </button>
-        ))}
-      </span>
+      <a
+        href="https://github.com/psrockstar098/yattajs-docs/issues"
+        target="_blank"
+        rel="noopener noreferrer"
+        className="text-[13px] text-[#f3eed7]/75 underline-offset-4 transition-colors hover:text-[#f3eed7] hover:underline"
+      >
+        Open a docs issue
+      </a>
+      <a
+        href="https://github.com/psrockstar098/yatta.js/issues"
+        target="_blank"
+        rel="noopener noreferrer"
+        className="text-[13px] text-[#f3eed7]/75 underline-offset-4 transition-colors hover:text-[#f3eed7] hover:underline"
+      >
+        Report a framework bug
+      </a>
     </div>
   );
 }

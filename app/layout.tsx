@@ -39,7 +39,9 @@ export const metadata: Metadata = {
     "serverless",
     "typescript",
   ],
-  authors: [{ name: "Yatta" }],
+  authors: [{ name: "Dominic Rockson", url: "https://github.com/psrockstar098" }],
+  category: "technology",
+  alternates: { canonical: "/" },
   creator: "Yatta",
   openGraph: {
     type: "website",
@@ -92,9 +94,13 @@ const jsonLd = {
     name: "Dominic Rockson",
     url: "https://github.com/psrockstar098",
   },
+  softwareVersion: "1.0.6",
+  license: "https://opensource.org/licenses/MIT",
+  downloadUrl: "https://www.npmjs.com/package/yatta.js",
   offers: {
     "@type": "Offer",
     price: "0",
+    priceCurrency: "USD",
   },
 };
 
