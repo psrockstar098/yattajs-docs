@@ -362,6 +362,10 @@ export default function Home() {
                   ["Compare", "/compare"],
                   ["Examples", "/docs/examples"],
                   ["API reference", "/docs/api-reference"],
+                  [
+                    "Reference API (Octri)",
+                    "https://yatta-js-reference-api-docs.octri.dev",
+                  ],
                 ],
               },
               {
